@@ -1,0 +1,213 @@
+:root {
+    --primary-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --cell-bg: #ffffff;
+    --cell-hover: #f0f0f0;
+    --x-color: #2196f3;
+    --o-color: #ff5722;
+    --win-highlight: #4caf50;
+    --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --border-radius: 10px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--primary-bg);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    max-width: 500px;
+    width: 100%;
+    margin: 1rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #333;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.score {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.score-item {
+    padding: 0.5rem;
+    background: var(--cell-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 0 auto;
+    max-width: 300px;
+}
+
+.cell {
+    background: var(--cell-bg);
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+}
+
+.cell:hover {
+    background: var(--cell-hover);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.cell.x {
+    color: var(--x-color);
+    animation: place 0.5s ease;
+}
+
+.cell.o {
+    color: var(--o-color);
+    animation: place 0.5s ease;
+}
+
+.cell.win {
+    background: var(--win-highlight);
+    color: white;
+    animation: winPulse 1s infinite;
+}
+
+@keyframes place {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes winPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.game-status {
+    margin-top: 2rem;
+}
+
+#status-message {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    min-height: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+#status-message::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--x-color);
+    animation: turnPulse 1s infinite;
+}
+
+#status-message.x-turn::before {
+    background: var(--x-color);
+}
+
+#status-message.o-turn::before {
+    background: var(--o-color);
+}
+
+@keyframes turnPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+#restart-button {
+    background: linear-gradient(135deg, #4caf50, #45a049);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+#restart-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1.5rem;
+        max-width: 90%;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    .board {
+        max-width: 250px;
+    }
+    .cell {
+        font-size: 2.5rem;
+    }
+    .score {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1rem;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    .board {
+        max-width: 200px;
+        gap: 5px;
+    }
+    .cell {
+        font-size: 2rem;
+    }
+    #status-message {
+        font-size: 1.2rem;
+    }
+    #restart-button {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}
